@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>אתר כלבי תחש</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        html { scroll-behavior: smooth; }
+        
+        /* רקע האתר הראשי */
+        body { 
+            font-family: 'Heebo', sans-serif; 
+            background-color: #efeae6; 
+            color: #333; 
+            margin: 0; 
+            text-align: right; 
+        }
+        
+        /* ה-Header נשאר לבן ונקי */
+        .sticky-header { 
+            position: sticky; top: 0; z-index: 100; 
+            background-color: #ffffff; 
+            border-bottom: 1px solid #e2dbd5; padding: 10px 0; 
+        }
+        
+        .logo-img { height: 160px; width: auto; display: block; }
+        .sticky-sidebar { position: sticky; top: 200px; height: fit-content; }
+        
+        /* מרווח עצירה בלחיצה על תפריט - מונע מהכותרת להיכנס מתחת ללוגו */
+        section { scroll-margin-top: 210px; }
+        
+        /* עיצוב קישורי התפריט הנקי */
+        .menu-link {
+            font-weight: 300;
+            color: #666;
+            transition: all 0.2s ease-in-out;
+        }
+        .menu-link:hover {
+            color: #000;
+            font-weight: 700;
+        }
+        .menu-link.active {
+            font-weight: 700;
+            color: #000;
+        }
+
+        /* עיצוב אזור ה-GIF האינטראקטיבי */
+        .gif-container {
+            cursor: pointer;
+            transition: transform 0.1s ease-in-out;
+            background-color: transparent;
+        }
+        .gif-container:active {
+            transform: scale(0.95);
+        }
+
+        /* שילוב חכם להעלמת רקע לבן/אפרפר מה-GIF והפיכתו לשקוף */
+        #running-dog {
+            mix-blend-mode: multiply;
+            background-color: transparent !important;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header קפוא בצבע לבן -->
+    <header class="sticky-header">
+        <div class="container mx-auto flex justify-center">
+            <img src="logo.svg" alt="logo" class="logo-img">
+        </div>
+    </header>
+
+    <div class="container mx-auto px-4 flex flex-row gap-12 mt-12 pb-24">
+        
+        <!-- תפריט צד ימין נקי לחלוטין (בלי תיבה מסביב ובלי צבעים) -->
+        <aside class="w-1/4">
+            <div class="sticky-sidebar pr-4">
+                <nav class="mb-8">
+                    <ul class="space-y-6 text-xl">
+                        <li>
+                            <a href="#characteristics" class="menu-link block">מאפייני הגזע</a>
+                        </li>
+                        <li>
+                            <a href="#history" class="menu-link block">היסטוריה</a>
+                        </li>
+                        <li>
+                            <a href="#gallery-photos" class="menu-link block">תמונות</a>
+                        </li>
+                        <li>
+                            <a href="#gallery-art" class="menu-link block">אמנות</a>
+                        </li>
+                        <li>
+                            <a href="#gallery-clothing" class="menu-link block">בגדים</a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <!-- ה-GIF האינטראקטיבי מתחת לתפריט -->
+                <div class="border-t border-neutral-300 pt-6 mt-8 max-w-[280px] flex flex-col items-center">
+                    <div class="gif-container w-full aspect-video bg-transparent overflow-hidden flex items-center justify-center relative" onclick="toggleRunningDog()">
+                        <!-- הכלב הרץ - מתחיל כתמונה סטטית קפואה בשם runningdog.png -->
+                        <img id="running-dog" src="runningdog.png" alt="running dog" class="w-full h-full object-contain bg-transparent">
+                    </div>
+                    <span class="text-xs tracking-wider text-neutral-500 uppercase mt-3 select-none">tap my belly</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- תוכן האתר הראשי -->
+        <main class="w-3/4">
+            
+            <!-- תמונה ראשית -->
+            <section id="opening">
+                <div class="rounded-[40px] overflow-hidden bg-[#a6c7c0] flex justify-center mb-16 shadow-lg">
+                    <img src="openingphoto.jpg" alt="opening" class="max-h-[600px] w-full object-cover">
+                </div>
+            </section>
+
+            <!-- מאפייני הגזע -->
+            <section id="characteristics" class="mb-24 max-w-3xl">
+                <h2 class="text-4xl font-bold mb-6">מאפייני הגזע</h2>
+                <p class="text-2xl leading-relaxed">
+                    כלב תחש טיפוסי, גוף ארוך ושרירי בעל רגליים קצרות ודחוסות. כפותיו הקדמיות גדולות באופן לא פרופורציונלי לגוף, בהיותן מדמות צורת פדל הן מותאמות ביותר לחפירה.
+                </p>
+            </section>
+
+            <!-- היסטוריה -->
+            <section id="history" class="mb-24 max-w-3xl">
+                <h2 class="text-4xl font-bold mb-6">היסטוריה</h2>
+                <p class="text-2xl leading-relaxed">
+                    כלבי תחש גודלו בגרמניה במאה ה-17, והוא נודע ככלב חסר פחד שהשתמשו בו לחיפוש ולציד נמיות.
+                </p>
+            </section>
+
+            <!-- גלריית תמונות -->
+            <section id="gallery-photos" class="mb-24">
+                <h3 class="text-2xl font-bold mb-8 border-r-8 border-neutral-800 pr-4 italic">תמונות</h3>
+                <div class="grid grid-cols-3 gap-6">
+                    <img src="photo1.jpg" class="w-full aspect-[3/4] object-cover rounded-2xl shadow-sm">
+                    <img src="photo2.jpg" class="w-full aspect-[3/4] object-cover rounded-2xl shadow-sm">
+                    <img src="photo3.jpg" class="w-full aspect-[3/4] object-cover rounded-2xl shadow-sm">
+                </div>
+            </section>
+
+            <!-- גלריית אמנות -->
+            <section id="gallery-art" class="mb-24">
+                <h3 class="text-2xl font-bold mb-8 border-r-8 border-neutral-800 pr-4 italic">אמנות</h3>
+                <div class="grid grid-cols-3 gap-6">
+                    <img src="art1.jpg" class="w-full aspect-[3/4] object-cover rounded-2xl shadow-sm" alt="art1">
+                    <img src="art2.jpg" class="w-full aspect-[3/4] object-cover rounded-2xl shadow-sm" alt="art2">
+                    <img src="art3.jpg" class="w-full aspect-[3/4] object-cover rounded-2xl shadow-sm" alt="art3">
+                </div>
+            </section>
+
+            <!-- גלריית בגדים -->
+            <section id="gallery-clothing" class="mb-24">
+                <h3 class="text-2xl font-bold mb-8 border-r-8 border-neutral-800 pr-4 italic">בגדים</h3>
+                <div class="grid grid-cols-3 gap-6">
+                    <img src="cloth1.jpg" class="w-full aspect-[3/4] object-cover rounded-2xl shadow-sm" alt="cloth1">
+                    <img src="cloth2.jpg" class="w-full aspect-[3/4] object-cover rounded-2xl shadow-sm" alt="cloth2">
+                    <img src="cloth3.jpg" class="w-full aspect-[3/4] object-cover rounded-2xl shadow-sm" alt="cloth3">
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- פוטר עם הכלב הארוך -->
+    <footer class="w-full pt-10">
+        <img src="longdacsund.png" alt="long dog" class="w-full h-auto block">
+    </footer>
+
+    <!-- סקריפט חכם לסימון הסעיף הפעיל ב-Bold בזמן הגלילה והלחיצה -->
+    <script>
+        const sections = document.querySelectorAll('main > section');
+        const navLinks = document.querySelectorAll('.menu-link');
+
+        function makeActive() {
+            let scrollPos = window.scrollY || document.documentElement.scrollTop || document.body.scrollTop;
+            
+            sections.forEach(section => {
+                if (scrollPos >= (section.offsetTop - 240) && scrollPos < (section.offsetTop + section.offsetHeight - 240)) {
+                    const id = section.getAttribute('id');
+                    
+                    navLinks.forEach(link => {
+                        if (link.getAttribute('href') === `#${id}`) {
+                            link.classList.add('active');
+                        } else {
+                            link.classList.remove('active');
+                        }
+                    });
+                }
+            });
+        }
+
+        window.addEventListener('scroll', makeActive);
+        window.addEventListener('load', makeActive);
+
+        // --- מנגנון אינטראקטיבי להפעלה ועצירה של הכלב הרץ ---
+        const dogImg = document.getElementById('running-dog');
+        const staticSrc = 'runningdog.png'; // תמונה קפואה/סטטית
+        const gifSrc = 'runningdog.gif';     // ה-GIF האנימטיבי
+        let isRunning = false;
+
+        function toggleRunningDog() {
+            if (isRunning) {
+                // עצירה: חזרה לתמונה הקפואה והשקופה
+                dogImg.src = staticSrc;
+                isRunning = false;
+            } else {
+                // הפעלה: מעבר ל-GIF הרץ (עם פרמטר מונע קאש כדי שיתחיל מהתחלה)
+                dogImg.src = gifSrc + '?t=' + Date.now();
+                isRunning = true;
+            }
+        }
+    </script>
+
+</body>
+</html>
